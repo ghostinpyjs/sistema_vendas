@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VendaFácil — Sistema de Vendas para Pequenos Negócios</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1B8A4C;
+    --green-light: #E6F5EC;
+    --green-dark: #0D5C32;
+    --green-mid: #2DAE63;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --slate: #1E293B;
+    --slate-mid: #334155;
+    --muted: #64748B;
+    --muted-light: #94A3B8;
+    --surface: #F8FAFC;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+    --red: #EF4444;
+    --blue: #3B82F6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--slate);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .brand {
+    font-family: 'Sora', sans-serif;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--slate);
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 1rem;
+  }
+
+  .brand span { color: var(--green); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2rem; align-items: center;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  nav ul a:hover { color: var(--slate); }
+
+  .btn-nav {
+    background: var(--green);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem !important;
+    transition: background .2s, transform .1s !important;
+  }
+
+  .btn-nav:hover { background: var(--green-dark) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    font-family: 'Sora', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--slate);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 14px rgba(27,138,76,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(27,138,76,0.35);
+  }
+
+  .btn-secondary {
+    color: var(--slate);
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color .2s, background .2s;
+  }
+
+  .btn-secondary:hover { background: var(--surface); border-color: var(--muted-light); }
+
+  .hero-trust {
+    margin-top: 2.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .trust-avatars {
+    display: flex;
+  }
+
+  .trust-avatars span {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    margin-left: -8px;
+  }
+
+  .trust-avatars span:first-child { margin-left: 0; }
+
+  /* MOCKUP */
+  .hero-visual {
+    position: relative;
+  }
+
+  .mockup-shell {
+    background: var(--slate);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  }
+
+  .mockup-topbar {
+    background: #2D3748;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .mockup-screen {
+    background: #F8FAFC;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    min-height: 380px;
+  }
+
+  .mockup-sidebar {
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .sidebar-logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--green);
+    padding: 6px 8px 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+  }
+
+  .sidebar-item {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+  }
+
+  .sidebar-item.active {
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  .sidebar-item .si { font-size: 0.75rem; }
+
+  .mockup-main {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .mockup-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .stat-label { font-size: 0.6rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .stat-value { font-size: 1.1rem; font-weight: 700; color: var(--slate); font-family: 'Sora', sans-serif; }
+  .stat-green { color: var(--green); }
+
+  .mockup-table-wrap {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+    flex: 1;
+  }
+
+  .tbl-title { font-size: 0.68rem; font-weight: 600; color: var(--slate); font-family: 'Sora', sans-serif; margin-bottom: 8px; }
+
+  .tbl { width: 100%; font-size: 0.6rem; border-collapse: collapse; }
+  .tbl th { color: var(--muted); text-align: left; padding: 3px 6px; font-weight: 500; border-bottom: 1px solid var(--border); }
+  .tbl td { padding: 5px 6px; color: var(--slate-mid); }
+  .tbl tr:not(:last-child) td { border-bottom: 1px solid var(--border-light); }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.55rem;
+    font-weight: 600;
+  }
+
+  .badge-green { background: var(--green-light); color: var(--green-dark); }
+  .badge-amber { background: var(--amber-light); color: #92400E; }
+  .badge-red { background: #FEE2E2; color: #991B1B; }
+
+  .mockup-float {
+    position: absolute;
+    right: -24px;
+    top: 40px;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.72rem;
+    min-width: 150px;
+  }
+
+  .float-icon { font-size: 1.2rem; margin-bottom: 4px; }
+  .float-label { color: var(--muted); font-size: 0.6rem; }
+  .float-val { font-weight: 700; color: var(--slate); font-size: 1rem; }
+  .float-tag { color: var(--green); font-size: 0.62rem; font-weight: 600; margin-top: 2px; }
+
+  .mockup-float2 {
+    position: absolute;
+    left: -20px;
+    bottom: 30px;
+    background: white;
+    border-radius: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    font-family: 'Sora', sans-serif;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .f2-dot {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .f2-text .label { font-size: 0.58rem; color: var(--muted); }
+  .f2-text .val { font-size: 0.78rem; font-weight: 700; color: var(--slate); }
+
+  /* SECTION COMMON */
+  section { padding: 80px 5%; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-family: 'Sora', sans-serif;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: var(--slate);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.7;
+  }
+
+  /* LOGOS / TRUST BAR */
+  .trust-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 5%;
+  }
+
+  .trust-bar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-bar-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .biz-type {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .biz-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* FEATURES */
+  .features-section { background: white; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .feat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+
+  .feat-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 8px 24px rgba(27,138,76,0.1);
+    transform: translateY(-3px);
+  }
+
+  .feat-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .feat-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+
+  .feat-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--surface); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    position: relative;
+  }
+
+  .step {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .step-num {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 14px rgba(27,138,76,0.3);
+  }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* PRICING */
+  .pricing-section { background: white; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .plan-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .plan-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.09); }
+
+  .plan-card.popular {
+    border-color: var(--green);
+    box-shadow: 0 8px 28px rgba(27,138,76,0.15);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--green);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-price {
+    display: flex; align-items: baseline; gap: 4px;
+    margin-bottom: 0.3rem;
+  }
+
+  .plan-price .currency { font-size: 1rem; font-weight: 600; color: var(--slate); margin-top: 8px; }
+  .plan-price .amount {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--slate);
+    line-height: 1;
+  }
+
+  .plan-period { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; }
+
+  .plan-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 1.75rem;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .plan-features li {
+    font-size: 0.85rem;
+    color: var(--slate-mid);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+
+  .plan-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .plan-features li.disabled {
+    color: var(--muted-light);
+    text-decoration: line-through;
+  }
+
+  .plan-features li.disabled::before { content: '×'; color: var(--muted-light); }
+
+  .btn-plan {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+
+  .btn-plan-outline {
+    border: 2px solid var(--border);
+    color: var(--slate);
+    background: white;
+  }
+
+  .btn-plan-outline:hover { background: var(--surface); border-color: var(--muted-light); }
+
+  .btn-plan-solid {
+    background: var(--green);
+    color: white;
+    border: 2px solid var(--green);
+    box-shadow: 0 4px 14px rgba(27,138,76,0.3);
+  }
+
+  .btn-plan-solid:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background: var(--surface); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+
+  .stars {
+    color: var(--amber);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .testi-text {
+    font-size: 0.9rem;
+    color: var(--slate-mid);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .testi-person {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .testi-name { font-weight: 600; font-size: 0.88rem; color: var(--slate); }
+  .testi-biz { font-size: 0.75rem; color: var(--muted); }
+
+  /* FAQ */
+  .faq-section { background: white; }
+
+  .faq-list {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.2rem 0;
+    text-align: left;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-q:hover { color: var(--green); }
+
+  .faq-icon { font-size: 1.1rem; color: var(--muted); flex-shrink: 0; transition: transform .25s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--green); }
+
+  .faq-a {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding .3s ease;
+    padding-bottom: 0;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-bottom: 1.2rem;
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    background: var(--slate);
+    padding: 80px 5%;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section p {
+    color: var(--muted-light);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .cta-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-cta-white {
+    background: white;
+    color: var(--slate);
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+
+  .btn-cta-white:hover { background: var(--surface); transform: translateY(-2px); }
+
+  .btn-cta-outline {
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+
+  .btn-cta-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  /* FOOTER */
+  footer {
+    background: #0F172A;
+    padding: 40px 5% 24px;
+    color: var(--muted-light);
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .brand { color: white; margin-bottom: 0.75rem; display: inline-flex; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.65; max-width: 280px; }
+
+  .footer-col h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul a { font-size: 0.83rem; color: var(--muted-light); text-decoration: none; transition: color .2s; }
+  .footer-col ul a:hover { color: white; }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem;
+    color: #475569;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--surface);
+    border: none;
+    border-radius: 8px;
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    transition: background .2s;
+  }
+
+  .modal-close:hover { background: var(--border); }
+
+  .modal h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--slate);
+    margin-bottom: 0.4rem;
+  }
+
+  .modal-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 1.75rem; }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--slate-mid);
+    margin-bottom: 5px;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    color: var(--slate);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color .2s;
+    outline: none;
+    background: white;
+  }
+
+  .form-group input:focus, .form-group select:focus { border-color: var(--green); }
+
+  .btn-form {
+    width: 100%;
+    padding: 13px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 14px rgba(27,138,76,0.3);
+    margin-top: 0.5rem;
+  }
+
+  .btn-form:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 100px; }
+    .hero p { max-width: 100%; }
+    .hero-visual { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">
+    <div class="brand-icon">🛒</div>
+    Venda<span>Fácil</span>
+  </a>
+  <ul>
+    <li><a href="#funcionalidades">Funcionalidades</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#precos">Preços</a></li>
+    <li><a href="#faq">Dúvidas</a></li>
+    <li><a href="#" class="btn-nav" onclick="openModal('Basico')">Criar Conta</a></li>
+  </ul>
+</nav>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 5%;">
+  <div class="hero" style="padding-left: 0; padding-right: 0;">
+    <div>
+      <div class="hero-badge">🚀 Para pequenos negócios</div>
+      <h1>O sistema de vendas que o seu negócio <em>merecia</em></h1>
+      <p>Controle estoque, registre vendas, emita relatórios e gerencie clientes — tudo em um só lugar. Simples como deve ser.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary" onclick="openModal('Basico'); return false;">
+          ✨ Criar conta agora
+        </a>
+        <a href="#como-funciona" class="btn-secondary">
+          ▶ Ver como funciona
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <span>JA</span>
+          <span>MS</span>
+          <span>RL</span>
+          <span>CF</span>
+        </div>
+        <span><strong style="color: var(--slate);">+2.400</strong> comerciantes já usam o VendaFácil</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mockup-shell">
+        <div class="mockup-topbar">
+          <div class="mockup-dot" style="background: #FF5F57;"></div>
+          <div class="mockup-dot" style="background: #FFBD2E;"></div>
+          <div class="mockup-dot" style="background: #28CA41;"></div>
+        </div>
+        <div class="mockup-screen">
+          <div class="mockup-sidebar">
+            <div class="sidebar-logo">🛒 VendaFácil</div>
+            <div class="sidebar-item active"><span class="si">📊</span> Dashboard</div>
+            <div class="sidebar-item"><span class="si">📦</span> Produtos</div>
+            <div class="sidebar-item"><span class="si">🛍️</span> Vendas</div>
+            <div class="sidebar-item"><span class="si">👥</span> Clientes</div>
+            <div class="sidebar-item"><span class="si">📋</span> Relatórios</div>
+            <div class="sidebar-item"><span class="si">⚙️</span> Configurações</div>
+          </div>
+          <div class="mockup-main">
+            <div class="mockup-stats">
+              <div class="stat-card">
+                <div class="stat-label">Hoje</div>
+                <div class="stat-value stat-green">R$847</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Vendas</div>
+                <div class="stat-value">23</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Estoque</div>
+                <div class="stat-value" style="color: var(--amber);">⚠ 4</div>
+              </div>
+            </div>
+            <div class="mockup-table-wrap">
+              <div class="tbl-title">Últimas vendas</div>
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Qtd</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arroz 5kg</td>
+                    <td>3</td>
+                    <td>R$29,70</td>
+                    <td><span class="badge badge-green">Pago</span></td>
+                  </tr>
+                  <tr>
+                    <td>Feijão 1kg</td>
+                    <td>2</td>
+                    <td>R$15,90</td>
+                    <td><span class="badge badge-green">Pago</span></td>
+                  </tr>
+                  <tr>
+                    <td>Óleo de Soja</td>
+                    <td>1</td>
+                    <td>R$8,49</td>
+                    <td><span class="badge badge-amber">Fiado</span></td>
+                  </tr>
+                  <tr>
+                    <td>Açúcar 1kg</td>
+                    <td>4</td>
+                    <td>R$19,60</td>
+                    <td><span class="badge badge-green">Pago</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mockup-float">
+        <div class="float-icon">💰</div>
+        <div class="float-label">Faturamento / mês</div>
+        <div class="float-val">R$ 18.420</div>
+        <div class="float-tag">↑ 12% este mês</div>
+      </div>
+
+      <div class="mockup-float2">
+        <div class="f2-dot">📦</div>
+        <div class="f2-text">
+          <div class="label">Estoque atualizado</div>
+          <div class="val">312 produtos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <span class="trust-bar-label">Ideal para:</span>
+    <div class="biz-type"><div class="biz-icon">🏪</div> Mercearias</div>
+    <div class="biz-type"><div class="biz-icon">🥩</div> Açougues</div>
+    <div class="biz-type"><div class="biz-icon">🥖</div> Padarias</div>
+    <div class="biz-type"><div class="biz-icon">💊</div> Farmácias</div>
+    <div class="biz-type"><div class="biz-icon">👗</div> Roupas</div>
+    <div class="biz-type"><div class="biz-icon">🧴</div> Pet shops</div>
+    <div class="biz-type"><div class="biz-icon">🍕</div> Lanchonetes</div>
+  </div>
+</div>
+
+<section class="features-section" id="funcionalidades">
+  <div class="container">
+    <div class="section-label">Funcionalidades</div>
+    <h2 class="section-title">Tudo que você precisa, sem complicação</h2>
+    <p class="section-sub">Desenvolvido para quem está no balcão — simples, rápido e sem precisar de treinamento.</p>
+
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>Controle de Estoque</h3>
+        <p>Cadastre produtos com código, nome, preço e quantidade. Receba alertas automáticos quando o estoque estiver baixo.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛍️</div>
+        <h3>Registro de Vendas</h3>
+        <p>Registre vendas em segundos com ou sem leitor de código de barras. Aceite dinheiro, cartão ou fiado.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👥</div>
+        <h3>Gestão de Clientes</h3>
+        <p>Cadastre clientes e controle a caderneta de fiado digital. Saiba quem deve e envie cobranças pelo WhatsApp.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Relatórios Simples</h3>
+        <p>Veja quanto vendeu por dia, semana ou mês. Descubra seus produtos mais vendidos e lucro real.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🖨️</div>
+        <h3>Cupom e NF Simples</h3>
+        <p>Imprima cupons de venda ou envie por WhatsApp. Emissão de nota fiscal simplificada integrada.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>Acesso pelo Celular</h3>
+        <p>Use pelo celular, tablet ou computador. Seus dados ficam na nuvem, seguros e sempre disponíveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="como-funciona">
+  <div class="container">
+    <div class="section-label">Como Funciona</div>
+    <h2 class="section-title">Comece a usar em menos de 5 minutos</h2>
+    <p class="section-sub">Sem instalação, sem técnico, sem complicação. Crie sua conta e já use.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Crie sua conta</h3>
+        <p>Escolha um plano e cadastre seu negócio de forma super rápida.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Cadastre seus produtos</h3>
+        <p>Adicione seus produtos com preço e estoque. Pode importar de uma planilha Excel também.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Registre suas vendas</h3>
+        <p>Selecione os produtos, informe o pagamento e pronto. A venda fica salva e o estoque atualiza.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Acompanhe os resultados</h3>
+        <p>Veja os relatórios e saiba exatamente quanto o seu negócio está ganhando a cada dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="precos">
+  <div class="container">
+    <div class="section-label">Planos</div>
+    <h2 class="section-title">Preço justo para quem trabalha duro</h2>
+    <p class="section-sub">Assinatura mensal para manter tudo na nuvem. Pagamento fácil via PIX.</p>
+
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price">
+          <span class="currency">R$</span>
+          <span class="amount">49</span><span style="font-size: 1rem; font-weight: 600; color: var(--slate); margin-top: 8px;">,90</span>
+        </div>
+        <div class="plan-period">por mês</div>
+        <div class="plan-desc">Ideal para mercadinhos e negócios pequenos começando a se organizar.</div>
+        <ul class="plan-features">
+          <li>Até 500 produtos cadastrados</li>
+          <li>1 usuário / caixa</li>
+          <li>Controle de vendas e estoque</li>
+          <li class="disabled">Suporte prioritário via WhatsApp</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-outline" onclick="openModal('Básico'); return false;">Assinar Básico</a>
+      </div>
+
+      <div class="plan-card popular">
+        <div class="popular-badge">Mais Escolhido</div>
+        <div class="plan-name">Profissional</div>
+        <div class="plan-price">
+          <span class="currency">R$</span>
+          <span class="amount">89</span><span style="font-size: 1rem; font-weight: 600; color: var(--slate); margin-top: 8px;">,90</span>
+        </div>
+        <div class="plan-period">por mês</div>
+        <div class="plan-desc">Para supermercados que precisam de controle total e múltiplos caixas.</div>
+        <ul class="plan-features">
+          <li>Produtos ilimitados</li>
+          <li>Até 3 usuários / caixas</li>
+          <li>Relatórios avançados e controle de fiado</li>
+          <li>Suporte prioritário via WhatsApp</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-solid" onclick="openModal('Profissional'); return false;">Assinar Profissional</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-label">Depoimentos</div>
+    <h2 class="section-title">Quem usa, recomenda</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Antes eu anotava tudo no caderno e perdia muito dinheiro. Com o VendaFácil eu sei exatamente o que tem no estoque e quem tá me devendo no fiado."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">JA</div>
+          <div>
+            <div class="testi-name">João Almeida</div>
+            <div class="testi-biz">Mercadinho Dois Irmãos</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Sistema super rápido, não trava na hora de passar as compras no caixa. Meus funcionários aprenderam a usar no mesmo dia. Recomendo demais!"</p>
+        <div class="testi-person">
+          <div class="testi-avatar">MS</div>
+          <div>
+            <div class="testi-name">Maria Silva</div>
+            <div class="testi-biz">Padaria Pão Quente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-label">Dúvidas Frequentes</div>
+    <h2 class="section-title">Tem alguma pergunta?</h2>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Preciso de internet para usar? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sim, o VendaFácil é um sistema 100% em nuvem. Isso garante que seus dados fiquem seguros caso seu computador quebre e permite que você acesse as vendas do seu negócio pelo celular de onde estiver.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como é feito o pagamento da mensalidade? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>O pagamento é feito via PIX ou Cartão de Crédito todo mês. Nós te enviamos um lembrete direto no WhatsApp para você não se esquecer.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">O sistema funciona com leitor de código de barras? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sim! Basta plugar qualquer leitor de código de barras USB no seu computador e ele já sai funcionando com o VendaFácil, sem precisar configurar nada.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Pronto para organizar o seu negócio?</h2>
+    <p>Junte-se a milhares de comerciantes que já pararam de perder dinheiro com estoque furado e anotações no caderno.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-cta-white" onclick="openModal('Profissional'); return false;">Criar Conta Agora</a>
+      <a href="https://wa.me/5581991610473" target="_blank" class="btn-cta-outline">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="brand" style="color: white;">
+          <div class="brand-icon">🛒</div> Venda<span>Fácil</span>
+        </a>
+        <p>A solução definitiva e sem complicações para a gestão do seu pequeno negócio. Feito para quem trabalha duro.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#funcionalidades">Funcionalidades</a></li>
+          <li><a href="#precos">Planos</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#faq">Dúvidas Frequentes</a></li>
+          <li><a href="https://wa.me/5581991610473" target="_blank">Falar com Consultor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5581991610473" target="_blank">WhatsApp: (81) 991610473</a></li>
+          <li>Atendimento das 8h às 18h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 VendaFácil. Todos os direitos reservados.</div>
+      <div>Feito com dedicação para pequenos comerciantes.</div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Crie sua conta</h3>
+    <p class="modal-sub">Preencha os dados abaixo. Você será direcionado para o WhatsApp para efetuar o pagamento via PIX Nubank e liberar seu acesso.</p>
+    
+    <div class="form-group">
+      <label>Nome do Negócio</label>
+      <input type="text" id="businessName" placeholder="Ex: Mercadinho Silva">
+    </div>
+    <div class="form-group">
+      <label>Seu E-mail (Será seu login)</label>
+      <input type="email" id="userEmail" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Plano Escolhido</label>
+      <select id="selectedPlan">
+        <option value="Básico (R$ 49,90)">Plano Básico - R$ 49,90</option>
+        <option value="Profissional (R$ 89,90)">Plano Profissional - R$ 89,90</option>
+      </select>
+    </div>
+    <button class="btn-form" onclick="sendToWhatsApp()">Finalizar e Pagar via PIX</button>
+    <p class="form-note">Pagamento 100% seguro processado diretamente com o consultor.</p>
+  </div>
+</div>
+
+<script>
+  // Script para abrir e fechar o Modal
+  const modal = document.getElementById('checkoutModal');
+  const planSelect = document.getElementById('selectedPlan');
+
+  function openModal(planName = 'Básico') {
+    modal.classList.add('open');
+    if (planName.includes('Profissional')) {
+      planSelect.selectedIndex = 1;
+    } else {
+      planSelect.selectedIndex = 0;
+    }
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  // Fechar modal clicando fora
+  modal.addEventListener('click', function(e) {
+    if(e.target === modal) closeModal();
+  });
+
+  // Script para enviar dados para o WhatsApp
+  function sendToWhatsApp() {
+    const bizName = document.getElementById('businessName').value;
+    const email = document.getElementById('userEmail').value;
+    const plan = planSelect.value;
+    
+    if(!bizName || !email) {
+      alert("Por favor, preencha todos os campos!");
+      return;
+    }
+
+    const phone = "5581991610473"; // SEU NÚMERO
+    const message = `Olá! Gostaria de criar minha conta no VendaFácil.%0A%0A*Negócio:* ${bizName}%0A*E-mail de Login:* ${email}%0A*Plano:* ${plan}%0A%0AAguardo a chave PIX (Nubank) para realizar o pagamento e liberar meu acesso.`;
+    
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    closeModal();
+  }
+
+  // Script para o Accordion de Dúvidas (FAQ)
+  document.querySelectorAll('.faq-q').forEach(button => {
+    button.addEventListener('click', () => {
+      const faqItem = button.parentElement;
+      faqItem.classList.toggle('open');
+    });
+  });
+
+  // Rolagem suave para os links âncora
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) {
+        window.scrollTo({
+          top: target.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
